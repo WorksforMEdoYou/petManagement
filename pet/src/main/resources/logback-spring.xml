@@ -1,0 +1,77 @@
+<configuration scan="true">
+
+    <!-- Encoder for JSON logs -->
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+
+    <appender name="PET_SERVICE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/petservice.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/petservice-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+    </appender>
+
+    <appender name="PET_REST_FRAMEWORK" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/petrestframework.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/petrestframework-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+    </appender>
+
+    <appender name="PET_WEB_SERVICE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/petwebservice.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/petwebservice-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+    </appender>
+
+    <appender name="PET_ERROR" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/petwebservice.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/petwebservice-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+    </appender>
+
+    <appender name="PET_MAIN" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/pet.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/pet-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+    </appender>
+
+    <!-- Loggers -->
+    <logger name="com.example.petservice" level="INFO" additivity="false">
+        <appender-ref ref="PET_SERVICE"/>
+    </logger>
+
+    <logger name="com.example.petrestframework" level="INFO" additivity="false">
+        <appender-ref ref="PET_REST_FRAMEWORK"/>
+    </logger>
+
+    <logger name="com.example.petwebservice" level="INFO" additivity="false">
+        <appender-ref ref="PET_WEB_SERVICE"/>
+    </logger>
+
+    <logger name="com.example" level="INFO" additivity="false">
+        <appender-ref ref="PET_MAIN"/>
+    </logger>
+
+    <!-- Console logging in JSON too -->
+    <appender name="JSON_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="JSON_CONSOLE"/>
+    </root>
+
+</configuration>
